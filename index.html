@@ -24,6 +24,10 @@
 .intro-visual img{object-fit:contain;object-position:center}
 .duel figure{min-height:0}.duel img{object-fit:contain;object-position:center}
 @media(max-width:690px){.heroart{height:clamp(225px,63vw,320px)}}
+/* Greymon artwork includes print at both image edges. Keep the whole sheet visible. */
+.heroart[data-level="1"]{height:clamp(265px,72vw,375px)}
+#heroImg[src="assets/digimon-2.webp"],#allyImg[src="assets/digimon-2.webp"]{object-fit:contain;object-position:center;box-sizing:border-box;padding:8px;background:#fff;border-radius:0}
+#allyImg[src="assets/digimon-2.webp"]{height:clamp(148px,41vw,265px)}
 </style></head><body><main id="app">
 <section id="intro" class="intro-view" aria-labelledby="introTitle" hidden>
 <div class="between"><p class="tag">灯塔城守护记 · 开场任务</p><div class="step-lights" id="introLights" aria-hidden="true"></div></div>
