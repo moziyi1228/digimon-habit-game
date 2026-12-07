@@ -24,10 +24,10 @@
 .intro-visual img{object-fit:contain;object-position:center}
 .duel figure{min-height:0}.duel img{object-fit:contain;object-position:center}
 @media(max-width:690px){.heroart{height:clamp(225px,63vw,320px)}}
-/* Greymon artwork includes print at both image edges. Keep the whole sheet visible. */
+/* Character-only viewport; original artwork asset is unchanged. */
 .heroart[data-level="1"]{height:clamp(265px,72vw,375px)}
-#heroImg[src="assets/digimon-2.webp"],#allyImg[src="assets/digimon-2.webp"]{object-fit:contain;object-position:center;box-sizing:border-box;padding:8px;background:#fff;border-radius:0}
-#allyImg[src="assets/digimon-2.webp"]{height:clamp(148px,41vw,265px)}
+#heroImg[src="assets/greymon-display.svg"],#allyImg[src="assets/greymon-display.svg"]{object-fit:contain;object-position:center;box-sizing:border-box;padding:8px;background:#fff;border-radius:12px}
+#allyImg[src="assets/greymon-display.svg"]{height:clamp(148px,41vw,265px)}
 </style></head><body><main id="app">
 <section id="intro" class="intro-view" aria-labelledby="introTitle" hidden>
 <div class="between"><p class="tag">灯塔城守护记 · 开场任务</p><div class="step-lights" id="introLights" aria-hidden="true"></div></div>
@@ -69,7 +69,7 @@
 <p id="demoNotice" class="note" hidden>演示档 · 记录不会写入真实存档。<button class="mini" id="demoAdvance">快进到下次进化</button> <a href="#parent" class="button mini" id="demoExit">退出演示</a></p>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"><h2 id="modalTitle"></h2><div id="modalBody"></div><div id="modalButtons" class="buttons"></div></dialog>
-<script id="artdata" type="application/json">["assets/digimon-1.webp", "assets/digimon-2.webp", "assets/digimon-3.webp", "assets/digimon-4.webp", "assets/ember-boss.webp"]</script>
+<script id="artdata" type="application/json">["assets/digimon-1.webp", "assets/greymon-display.svg", "assets/digimon-3.webp", "assets/digimon-4.webp", "assets/ember-boss.webp"]</script>
 <script>
 "use strict";
 const ART=JSON.parse(document.querySelector("#artdata").textContent), $=id=>document.getElementById(id);
