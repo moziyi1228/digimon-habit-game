@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 24 459 315"><title id="artTitle">岩脊龙</title>
+<defs>
+ <linearGradient id="ember" x2=".7" y2="1"><stop stop-color="#ffc36c" /><stop offset=".47" stop-color="#ee863d" /><stop offset="1" stop-color="#954434" /></linearGradient>
+ <linearGradient id="hide" x2=".82" y2="1"><stop stop-color="#efad64" /><stop offset=".45" stop-color="#ba693e" /><stop offset="1" stop-color="#64393e" /></linearGradient>
+ <linearGradient id="throat" x2=".6" y2="1"><stop stop-color="#fae0a0" /><stop offset="1" stop-color="#a36a4d" /></linearGradient>
+ <linearGradient id="titan" x2=".6" y2="1"><stop stop-color="#c9eaff" /><stop offset=".44" stop-color="#6c91b1" /><stop offset="1" stop-color="#294764" /></linearGradient>
+ <linearGradient id="wingTint" x2=".8" y2=".9"><stop stop-color="#326689" /><stop offset=".7" stop-color="#13314c" /><stop offset="1" stop-color="#385371" /></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#49e7ff" stop-opacity=".4" /><stop offset="1" stop-color="#49e7ff" stop-opacity="0" /></radialGradient>
+ <radialGradient id="ignition"><stop stop-color="#fff7c6" /><stop offset=".34" stop-color="#efbf6c" stop-opacity=".85" /><stop offset="1" stop-color="#41f6f7" stop-opacity="0" /></radialGradient>
+ <filter id="blueGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+ <pattern id="hazard" patternUnits="userSpaceOnUse" width="14" height="8" patternTransform="rotate(33)"><rect width="14" height="8" fill="#253249" /><rect width="5" height="8" fill="#bc9057" /></pattern>
+</defs>
+<g id="rig"><g id="corebody" stroke="#181e2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+
+<g id="grown">
+ <path class="tail-motion" d="M216 219Q123 245 69 214L31 180q33 11 48 21 55 7 141-24z" fill="url(#hide)" />
+ <path d="M65 199l25 11m15 1l23 3m-4 5l23 2" stroke="#623b45" fill="none" stroke-width="5" />
+ <path d="M267 209l55-5 28 48 7 34 40 11 9 18-63 3-26-12-23-45z" fill="#805047" />
+ <path d="M365 294l31 2 17 10-1 11-40 3 5-10-18-4z" fill="#b66945" />
+ <path d="M184 200l25-29 26-9 2-20 25 7 16-20 30 15 14 44-32 66-38 33-55-2-25-23-9-31z" fill="url(#ember)" />
+ <path d="M192 195l17-31 14 11 17-28 12 12 17-21 17 22-36 45z" fill="#70434c" />
+ <path d="M271 191l49-20 23 18q-10 45-41 70l-37-6-17-20z" fill="url(#throat)" stroke-width="3" />
+ <path d="M212 216q-56 13-55 50l-12 30-28 6-13 17 71 4 34-9 3-19 31-46z" fill="url(#hide)" />
+ <path d="M105 319l21-14 14 3-4 12m14 1l15-15 12 2-5 12m200-2l21-14 13 5-9 8" fill="#ecdaad" stroke-width="3" />
+ <path d="M210 233l-20 10-10 24m16-10l11 13m-23-8l8 14m12 6l-7 9m85-66l23-13m-17 26l20-12" fill="none" stroke="#824b42" stroke-width="4" />
+ <path d="M289 203l22 18 15-13 13 1-2 19-24 13-26-13" fill="#b27147" stroke-width="3.5" />
+ <path d="M250 157l-9-33 10-35 24-21 30-9 17-19 8 24 32 7 35 16 16 28 29 20 4 30-21 23-45 17-54-3-52-22z" fill="url(#ember)" />
+ <path d="M285 167l46 14 58-5 55-23-2 16-20 22-42 14-53-4-37-18z" fill="url(#throat)" stroke-width="3" />
+ <path d="M376 113l37 2 29 20 4 18-23 16-41 11-46-6 12-39z" fill="#d58149" stroke-width="3.2" />
+ <path d="M297 104l39 11-13 18-21-2-12-14z" fill="#fff2a5" stroke-width="3.4" /><path class="eye-motion" d="M316 111l10 4-6 15-8-3z" fill="#293241" stroke="none" />
+ <path d="M391 99l12-2 9 16-14 6-9-9z" fill="#ffe7a6" stroke-width="2.5" />
+ <path d="M280 105l24-8 30 16m58-14l12-2m-38 52l11-3m43-6l8 2m-134 29l23 5" fill="none" stroke="#272634" stroke-width="4" />
+ <path d="M312 174l11 4-2 13zm28 7l12 1-5 12zm49-2l13-3-6 13zm20-5l14-5-7 13z" fill="#fff0ca" stroke-width="2" />
+ <path d="M261 121l22 12-10 6-16-8zm-3 16l26 13-8 8-20-12zm6 19l23 12-9 6-14-10z" fill="#7f4143" stroke="none" />
+ <path d="M252 101l21-23 19-8m-103 148l17-20m211-50l15-5" fill="none" stroke="#ffce89" stroke-width="3" opacity=".72" />
+</g>
+<g id="mountArmor"><g id="armor">
+ <path d="M257 176l23-10 21 9 12 23-20 26-28-9-18-19z" fill="url(#titan)" />
+ <path d="M260 185l24-9 12 7-10 10-26 5z" fill="url(#hazard)" stroke-width="2.5" />
+ <path d="M267 209l19 7 16-15" fill="none" stroke="#8dfaff" stroke-width="3" filter="url(#blueGlow)" />
+ <path d="M251 174l-13-12-27 1-11 19 27 13 19-6z" fill="url(#titan)" />
+</g></g>
+</g></g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 13 477 327"><title id="artTitle">雷核机龙</title>
+<defs>
+ <linearGradient id="ember" x2=".7" y2="1"><stop stop-color="#ffc36c" /><stop offset=".47" stop-color="#ee863d" /><stop offset="1" stop-color="#954434" /></linearGradient>
+ <linearGradient id="hide" x2=".82" y2="1"><stop stop-color="#efad64" /><stop offset=".45" stop-color="#ba693e" /><stop offset="1" stop-color="#64393e" /></linearGradient>
+ <linearGradient id="throat" x2=".6" y2="1"><stop stop-color="#fae0a0" /><stop offset="1" stop-color="#a36a4d" /></linearGradient>
+ <linearGradient id="titan" x2=".6" y2="1"><stop stop-color="#c9eaff" /><stop offset=".44" stop-color="#6c91b1" /><stop offset="1" stop-color="#294764" /></linearGradient>
+ <linearGradient id="wingTint" x2=".8" y2=".9"><stop stop-color="#326689" /><stop offset=".7" stop-color="#13314c" /><stop offset="1" stop-color="#385371" /></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#49e7ff" stop-opacity=".4" /><stop offset="1" stop-color="#49e7ff" stop-opacity="0" /></radialGradient>
+ <radialGradient id="ignition"><stop stop-color="#fff7c6" /><stop offset=".34" stop-color="#efbf6c" stop-opacity=".85" /><stop offset="1" stop-color="#41f6f7" stop-opacity="0" /></radialGradient>
+ <filter id="blueGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+ <pattern id="hazard" patternUnits="userSpaceOnUse" width="14" height="8" patternTransform="rotate(33)"><rect width="14" height="8" fill="#253249" /><rect width="5" height="8" fill="#bc9057" /></pattern>
+</defs>
+<g id="rig"><g id="corebody" stroke="#181e2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+
+<g id="mecha">
+ <path class="tail-motion" d="M208 222Q106 250 50 209l-24-34 47 29 67 3 73-37z" fill="url(#hide)" />
+ <path d="M47 202l-10-23 35 21 28 5-11 19-24-8zM104 204l43-2 22-9-5 30-34 7-31-5z" fill="url(#titan)" />
+ <path class="glow" d="M56 207l24 10m30 4l33-2" stroke="#83ffef" stroke-width="3" filter="url(#blueGlow)" />
+ <path d="M289 231l47-22 27 34 14 43 44 14 2 18-71 2-21-13-23-47z" fill="#31475d" />
+ <path d="M348 287l29-7 41 16 16 17-11 8-64 2-21-11z" fill="url(#titan)" /><path d="M395 309h32m-64 4h18" fill="none" stroke="#9eeff2" stroke-width="3" />
+ <path d="M168 210l29-42 39-13 22-28 20 17 30-21 34 21 18 46-30 56-39 37-69 5-51-23z" fill="url(#hide)" />
+ <path d="M182 199l15-30 19 5 18-26 16 8 23-24 24 18-35 49z" fill="url(#titan)" />
+ <path d="M268 184l52-12 32 30-18 43-30 29-45-18-12-37z" fill="url(#titan)" />
+ <path d="M277 197l42-9 19 17-18 33-22 13-31-14-8-17z" fill="#293f58" />
+ <path d="M299 209l14-7 13 10-4 14-15 10-12-10z" fill="#76f6fb" stroke="#294f63" stroke-width="3" />
+ <path d="M197 216q-46 10-58 46l-9 28-40 11-13 18 72 6 32-11 12-20 20-41z" fill="url(#ember)" />
+ <path d="M177 233l27 8-15 41-20 14-37 1 9-29 14-21z" fill="url(#titan)" />
+ <path d="M131 292l40 1 8 20-27 13-77-5 13-17 23-8z" fill="url(#titan)" /><path d="M92 310l13-8 14 1-7 14m5 2l17-11 14 1-8 13" fill="#d4e8f7" stroke-width="3" />
+ <path d="M157 266l24-11m-30 24l14-5" stroke="#8beef4" stroke-width="3" />
+ <path d="M288 211l20 22 14-10 16 4-3 14-23 12-31-16" fill="#ad694a" />
+ <path d="M244 146l-10-32 9-33 31-23 32-6 23-24 13 26 35 9 36 19 19 27 35 24 7 22-17 25-57 22-58 2-47-12-40-23z" fill="url(#ember)" />
+ <path d="M293 170l46 16 58-5 70-31-5 24-22 18-40 15-57 3-42-15z" fill="url(#throat)" stroke-width="3" />
+ <path d="M246 91l26-34 35-9 22-20 13 25 27 8 12 16-24 11-30-12-42 12-8 15-25 6z" fill="url(#titan)" />
+ <path d="M259 89l17-22 28-7 12-10" fill="none" stroke="#e3f6ff" stroke-width="3" />
+ <path d="M372 108l60 0 35 25 7 17-18 18-54 14-57-5-1-18 24-20z" fill="url(#titan)" stroke-width="3.5" />
+ <path d="M374 117l49 1 25 14-25 19-32 9-28-7z" fill="#96b5cd" stroke-width="2.5" />
+ <path d="M302 101l42 10-11 21-21 2-17-17z" fill="#ffef9f" stroke-width="3.4" /><path class="eye-motion" d="M324 109l11 3-6 17-8-1z" fill="#273346" stroke="none" />
+ <path d="M401 87l16 2 10 18-16 6-10-9z" fill="#ffe792" stroke-width="2.7" />
+ <path d="M286 102l23-8 33 16m60-22l13 0m-38 52l13-5m49-4l10 2m-116 52l28 3" fill="none" stroke="#252c3b" stroke-width="4" />
+ <path d="M325 181l12 4-4 13zm68 1l14-3-5 14zm18-4l15-5-6 15zm22-8l14-6-6 14z" fill="#fff1c9" stroke-width="2" />
+ <path d="M253 121l25 9-7 8-19-6zm-2 18l27 12-9 7-15-8z" fill="#7b4246" stroke="none" />
+ <path class="glow" d="M278 79l17-7m86 53l25 2m-45 48l24 1" stroke="#8dfaff" stroke-width="3.5" filter="url(#blueGlow)" />
+</g>
+
+<g id="mountArm"><g id="arm">
+ <path d="M263 222l21-12 22 11 3 20-18 19-27-9-9-15z" fill="url(#titan)" />
+ <circle cx="283" cy="234" r="9" fill="#223d55" /><path class="glow" d="M279 232l7 5m-1-7l-5 7" stroke="#8cffff" stroke-width="2.5" filter="url(#blueGlow)" />
+ <path d="M298 236l30 14-6 17-32-14z" fill="url(#titan)" />
+ <circle cx="326" cy="259" r="7" fill="#58d9ec" stroke-width="3" />
+ <path d="M331 249l26-3 16 9-3 9-16-4-8 3 16 7 4 10-12 5-18-9-11-11z" fill="url(#titan)" />
+ <path d="M342 252l14-1m-18 20l16 8" fill="none" stroke="#a4e5f1" stroke-width="2" />
+</g></g>
+<g id="reactor"><path class="glow" d="M304 205l12-6 10 8-3 13-13 6-9-9z" fill="#dcffff" stroke="#50cbe5" stroke-width="3" filter="url(#blueGlow)" /></g>
+</g></g>
+</svg>

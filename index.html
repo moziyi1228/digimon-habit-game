@@ -1,0 +1,406 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>恐龙进化站</title>
+<style>
+:root{font:16px/1.5 system-ui,"PingFang SC",sans-serif;color:#ecf5ff;background:#0b1320;--cyan:#85f8df;--muted:#aec2d7;--line:#344e68;--panel:#132237}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#253a53,transparent 65%),#0b1320;min-height:100vh}main{width:min(1010px,100% - 28px);margin:auto;padding:22px 0 40px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(29px,5vw,51px);line-height:1.13}h2{font-size:22px}small,.sub{color:var(--muted)}.hint{color:#ffd19a}.tag{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.13em}.top,.between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.top{margin-bottom:15px}.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}.hero{--color:#8deeff;--ambient:#284c69;--base:#14273d;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,var(--ambient),var(--base) 69%);min-height:334px}.hero[data-level="1"]{--color:#ffcc8c;--ambient:#94412b;--base:#2d1c27}.hero[data-level="2"]{--color:#a3dcff;--ambient:#374a88;--base:#161d39}.hero[data-level="3"]{--color:#ffe0a1;--ambient:#9b613b;--base:#352737}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 34px,#fff1 35px 36px),repeating-linear-gradient(transparent 0 34px,#fff1 35px 36px);mask-image:radial-gradient(#000,transparent 79%)}.hero:after{content:"";position:absolute;z-index:-1;width:77%;height:26%;bottom:7%;left:11%;border-radius:50%;border:1px solid var(--color);opacity:.28;box-shadow:0 0 30px var(--color);transform:perspective(170px) rotateX(59deg)}.heroart{display:grid;place-items:center;position:relative;height:242px;margin:7px 0;isolation:isolate}.heroart img{width:min(90%,410px);height:95%;object-fit:contain;background:#e8f2fc;border-radius:17px;box-shadow:0 1px 26px #000b;animation:idle 4s ease-in-out infinite;z-index:0}.heroart[data-level="0"] img{width:min(86%,300px);background:transparent}.heroart[data-level="1"] img{width:min(89%,340px)}.heroart[data-level="2"] img{width:min(93%,376px)}.heroart[data-level="3"] img{width:min(98%,406px)}.heroart img,.duel figure img{padding:4px}.particles{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 14% 28%,var(--color) 0 2px,transparent 3px),radial-gradient(circle at 85% 38%,var(--color) 0 2px,transparent 3px),radial-gradient(circle at 76% 8%,#fff 0 1px,transparent 2px);animation:idle 6s ease-in-out infinite}.mark{display:inline-flex;color:#ffdf9e;background:#312d3faa;border:1px solid #c79d6c78;border-radius:999px;padding:3px 8px;font-size:12px;gap:4px}.marks{display:flex;flex-wrap:wrap;gap:5px;min-height:25px}.hand{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;pointer-events:none;color:var(--color)}.hand path{stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900}.evolving .hand{opacity:1;animation:traceFade 1.25s both}.evolving .hand path{animation:draw 1s ease-out both}.evolving .heroart img{animation:reveal 1.25s both}.track{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0 13px}.track span{height:10px;border-radius:6px;background:#0b1626;border:1px solid #405872}.track .on{background:#85f8df;border-color:#85f8df;box-shadow:0 0 8px #6af8cc6e}.count{font-size:36px;color:var(--cyan);font-weight:850;line-height:1}.stack{display:grid;gap:8px}.row{border:1px solid var(--line);border-radius:12px;padding:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#101e31}.row strong,.row p{overflow-wrap:anywhere}.row small{display:block}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}button,.button{border:1px solid #4b6881;background:#263b53;color:#f0f8ff;border-radius:9px;font:inherit;font-weight:750;min-height:42px;padding:6px 10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button:disabled{opacity:.55;cursor:default}.primary{background:var(--cyan);color:#112b29;border-color:#92f9e1}.wide{width:100%;margin-top:8px}.mini{font-size:13px;padding:4px 8px;min-height:38px}.danger{color:#ffd2c9;background:#492939;border-color:#936269}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #ffd08b;outline-offset:2px}.meters{margin-top:12px}.alarm{margin-top:13px;overflow:hidden;background:linear-gradient(100deg,#101a30,#231923);border-color:#58384f}.alarm>svg{height:42px;width:100%;display:block;margin-top:10px;opacity:.67}.alarm[data-city="ruins"]>svg{transform:skewY(1deg);filter:grayscale(1);opacity:.75}.alarm[data-city="ruins"]{background:linear-gradient(100deg,#211a23,#512e31);border-color:#9b5f56}.alarm[data-city="restored"]{border-color:#438b7e}.status{min-height:1.45em;margin-top:5px;color:#d2e9ef;font-size:13px}.sheet{margin-top:12px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}label{display:grid;gap:4px;color:#d0e0ef}input,textarea,select{font:inherit;background:#0c1828;border:1px solid #49637b;border-radius:8px;color:#fff;padding:8px;min-width:0;width:100%}input[type=checkbox]{width:auto;accent-color:var(--cyan)}textarea{resize:vertical}.checks{display:flex;gap:15px;flex-wrap:wrap;margin:8px 0}.checks label{display:flex;align-items:center}.history{max-height:320px;overflow:auto;margin-top:9px}.history p{padding:8px 0;border-bottom:1px solid #344e68;font-size:14px}dialog{width:min(560px,100% - 28px);max-height:92vh;overflow:auto;border:1px solid #547187;border-radius:18px;background:#17253b;color:#f0f7ff;padding:16px}dialog::backdrop{background:#030810cf}dialog p{margin-top:6px}.poster{margin-top:9px;position:relative;overflow:hidden;min-height:225px;isolation:isolate;display:flex;align-items:flex-end;padding:12px;background:radial-gradient(ellipse at 75% 45%,#773853,#151726 48%,#090f20 82%);border-radius:13px;border:1px solid #6c425d}.poster img{position:absolute;width:77%;height:95%;right:-2%;top:0;object-fit:contain;filter:brightness(0) drop-shadow(0 2px 6px #d06a9d);opacity:.85;z-index:-1}.poster .originalSilhouette{filter:none}.poster .veiled{filter:brightness(.26) contrast(1.4) grayscale(1) drop-shadow(0 0 8px #ef88a2);mix-blend-mode:luminosity}.postertext{background:#080d1fd9;border-radius:10px;padding:8px;max-width:87%;z-index:1}.duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.duel figure{min-width:0;text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px;background:#121f33;overflow:hidden}.duel img{display:block;width:100%;height:clamp(125px,26vw,255px);object-fit:contain;background:#d7e6f0;border-radius:10px;margin:7px 0}.duel meter{width:100%;height:16px;accent-color:#87f0be}.ally{animation:lunge .36s ease}.enemy{animation:impact .38s ease}.offline{margin-top:9px;color:var(--muted);font-size:12px}.praise{color:#ffda95;font-weight:850;font-size:21px}.note{padding:8px;background:#2c3249;border-radius:9px;margin-top:8px}.scene{font-size:12px;color:var(--color)}[hidden]{display:none!important}
+@keyframes idle{50%{transform:translateY(-4px)}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes traceFade{80%{opacity:1}100%{opacity:0}}@keyframes reveal{0%,56%{opacity:.1;transform:scale(.9)}100%{opacity:1;transform:scale(1)}}@keyframes lunge{50%{transform:translate(16px,-6px) rotate(2deg)}}@keyframes impact{25%{filter:brightness(1.5);transform:translateX(7px)}55%{transform:translateX(-5px)}}@media(max-width:690px){.grid,.formrow{grid-template-columns:1fr}.hero{min-height:0}.heroart{height:215px}.panel{padding:13px}.top{margin-bottom:10px}.track{gap:3px}}@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;scroll-behavior:auto!important}}
+.rescue{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;border-radius:12px;border:1px solid #a48450;background:linear-gradient(108deg,#422f39,#293649)}.rescue .gem{font-size:24px}.rescue p{font-size:13px;color:#f6dbb0;overflow-wrap:anywhere}.rescue button{margin-left:auto;white-space:nowrap}.rescue.flash{animation:rescueGlow 1.3s ease both}@keyframes rescueGlow{40%{box-shadow:0 0 24px #ffd47cb3;border-color:#ffdd88}}@media(max-width:480px){.rescue{flex-wrap:wrap}.rescue button{margin-left:0}}
+
+.intro-view{max-width:650px;margin:0 auto;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.intro-frame{padding:clamp(17px,5vw,34px);position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 70% 0,#293954,#172239 52%,#111d2d);border-color:#415b78}
+.intro-frame[data-page="1"]{background:radial-gradient(ellipse at 73% 20%,#305169,#172a3b 62%,#111d2d)}
+.intro-frame[data-page="2"]{background:radial-gradient(ellipse at 70% 0,#254551,#1b2d3d 60%,#122131)}
+.intro-frame h1{font-size:clamp(28px,6.5vw,45px);margin:9px 0 11px}.intro-frame p{font-size:clamp(15px,4vw,18px);line-height:1.68;color:#e0ebf6}
+.intro-visual{isolation:isolate;position:relative;min-height:110px;margin:10px 0 14px;border:1px solid #5d799078;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 67% 64%,#4c465e,#19283e 57%,#121b2e);display:grid;place-items:center}
+.intro-visual svg{display:block;width:95%;max-height:112px;margin:auto}.intro-visual img{display:block;width:100%;max-height:205px;object-fit:cover;object-position:50% 35%}
+.intro-visual .spark{display:grid;place-items:center;width:70px;height:70px;border:1px solid #cda36f;border-radius:24px;color:#fbe0a4;font-size:40px;text-shadow:0 0 22px #ffd182;transform:rotate(-9deg);box-shadow:0 0 28px #e4aa4e61;margin:18px}
+.intro-points{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.intro-points:empty{display:none}
+.step-lights{display:flex;gap:6px}.step-lights span{height:6px;width:19px;background:#3a5370;border-radius:9px}.step-lights .on{background:#8df7db}.intro-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.intro-controls button{min-height:49px}.intro-controls .primary{flex:1}
+.launch{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.touch{touch-action:manipulation}.waiting h1{margin:8px 0}
+@media(max-width:690px){main{padding-top:max(13px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}.intro-view{min-height:calc(100svh - 45px)}.intro-visual img{max-height:168px}.intro-frame .tag{font-size:12px}.top .tag{margin-bottom:3px}.intro-controls button{flex:1}}
+
+/* Fixed stage in both axes. Replaced elements are taken out of grid track sizing. */
+.heroart{display:block;height:clamp(254px,55vw,350px);min-height:0}
+.heroart img,.heroart[data-level] img{display:block;position:absolute;inset:0;margin:auto;width:min(100% - 16px,410px);height:calc(100% - 18px);min-width:0;min-height:0;max-width:100%;max-height:100%;box-sizing:border-box;object-fit:contain;object-position:center;padding:0}
+.heroart[data-level="0"] img{width:min(100% - 18px,315px)}
+.intro-visual img{object-fit:contain;object-position:center}
+.duel figure{min-height:0}.duel img{object-fit:contain;object-position:center}
+@media(max-width:690px){.heroart{height:clamp(225px,63vw,320px)}}
+</style></head><body><main id="app">
+<section id="intro" class="intro-view" aria-labelledby="introTitle" hidden>
+<div class="between"><p class="tag">灯塔城守护记 · 开场任务</p><div class="step-lights" id="introLights" aria-hidden="true"></div></div>
+<article class="panel intro-frame" id="introFrame"><div id="introVisual" class="intro-visual" aria-hidden="true"></div>
+<p class="tag" id="introChapter"></p><h1 id="introTitle" tabindex="-1"></h1><p id="introStory"></p><div id="introPoints" class="intro-points"></div>
+<div class="intro-controls"><button type="button" class="touch" id="introBack">上一步</button><button type="button" class="primary touch" id="introNext">继续故事</button></div></article>
+</section>
+<section id="waiting" class="intro-view" aria-labelledby="waitTitle" hidden><article class="panel intro-frame waiting"><p class="tag">任务已接下</p><h1 id="waitTitle">火种龙在等你</h1><p id="waitStart"></p><p class="sub">开始前可以先休息。到了开局那天，再回来给火种龙充第一格能量。</p></article></section>
+<section id="kid" hidden>
+<header class="top"><div><p class="tag">DIGI LAB · 灯塔城守护计划</p><h1>恐龙进化站</h1><p class="sub">灯塔城的灯灭了。和火种龙一起，把它们重新点亮。</p></div><span id="kidDate" class="mark"></span></header>
+<div class="grid"><section class="panel hero" id="hero"><div class="between"><div><p id="scene" class="scene"></p><h2 id="heroName"></h2></div><span id="stageLabel" class="mark"></span></div>
+<figure class="heroart" id="heroArt"><div class="particles"></div><img id="heroImg" alt=""><svg class="hand" viewBox="0 0 440 240" aria-hidden="true"><path id="trace"/><path d="M63 103l25-15-14-11 22-18m255 119l21-17-10-9 19-22M115 198q103 41 207 0"/></svg></figure></section>
+<section class="panel"><div class="between"><div><p class="tag">下一枚进化徽章</p><strong class="count" id="energy"></strong> <span id="energyDenom">/ 30 格</span></div><small id="life"></small></div><div class="track" id="track" aria-hidden="true"></div><button class="primary wide" id="evolveOpen" hidden>进化</button><h2 id="todayTitle">今日任务</h2><div class="stack" id="taskRows"></div><p id="kidStatus" class="status" role="status"></p></section>
+</div>
+<section class="panel alarm" id="alarm"><div class="between"><div><p class="tag">城市警报</p><h2 id="alarmTitle"></h2></div><span class="mark" id="cityLabel"></span></div><p id="alarmTxt" class="sub"></p><div class="buttons"><button id="openPreview" class="mini">重看预告</button><button id="openBattle" class="primary">前往挑战</button></div><div id="rescueBox" class="rescue" hidden><span class="gem" aria-hidden="true">✦</span><div><h3 id="rescueTitle">应急徽章</h3><p id="rescueText"></p></div><button id="rescueOpen" class="mini primary" type="button">点亮应急徽章</button></div></section>
+<p class="offline">家庭试玩 · 不上传进度 · 插画权利归原权利方。</p></section>
+
+<section id="battle" hidden>
+<header class="top"><div><p class="tag">DUEL · 实战模拟</p><h1 id="battleTitle">城市守卫战</h1></div><a href="#" id="backBattle" class="button mini">返回基地</a></header>
+<section class="panel"><p class="sub" id="battleHint"></p><div class="duel">
+<figure id="allyFigure"><b id="allyName"></b><img id="allyImg" alt=""><meter id="allyHPBar" min="0" max="100"></meter><small id="allyHP"></small></figure>
+<figure id="enemyFigure"><b id="enemyName"></b><img id="enemyImg" alt=""><meter id="enemyHPBar" min="0" max="100"></meter><small id="enemyHP"></small></figure>
+</div><button class="primary wide" id="strike">攻击</button><p class="status" id="battleStatus" role="status"></p></section></section>
+
+<section id="parent" hidden>
+<header class="top"><div><p class="tag">仅家长使用</p><h1>家长端</h1></div><a class="button" href="#">打开孩子页面</a></header>
+<section class="panel"><div class="between"><h2>开场与开始日期</h2><span id="introFlag" class="mark"></span></div>
+<form id="startForm"><label>游戏开始日期<input id="startDate" type="date" required></label><div class="checks"><label><input id="moveSchedule" type="checkbox" checked>按新日期移动未触发的默认 Boss 预告</label></div>
+<div class="buttons"><button type="submit" class="primary">保存开始日期</button><button type="button" id="replayIntro">下次重播开场</button></div></form>
+<p class="offline">手动设定过或已触发的预告不移动。重播故事和修改开始日期都不会清空打卡、徽章或通关。</p>
+<p class="status" id="startStatus" role="status"></p></section>
+<div class="launch"></div>
+<div class="grid">
+<section class="panel"><h2>任务设置</h2><p class="sub">这里改的是默认任务，已打卡的日期保留原任务文字。</p><form id="defaultsForm"><div class="formrow"><label>任务 1<input id="name0" maxlength="40" required></label><label>任务 2<input id="name1" maxlength="40" required></label><label>任务 2 截止时间<input type="time" id="cutoff" required></label></div><button class="primary" type="submit">保存默认任务</button></form>
+<div class="sheet"><h2>按日期补记或更正</h2><form id="recordForm"><label>日期<input id="recordDate" type="date" required></label><div class="formrow"><label>当天任务 1<input id="recordName0" maxlength="40" required></label><label>当天任务 2<input id="recordName1" maxlength="40" required></label><label>当天任务 2 截止时间<input id="recordCutoff" type="time" required></label></div><div class="checks"><label><input type="checkbox" id="done0">任务 1 已完成</label><label><input type="checkbox" id="done1">任务 2 已完成</label></div><button type="submit">保存当天记录</button></form><p class="offline">纠正历史会重算能量；已进化和已通关不会倒退。</p></div></section>
+<section class="panel"><h2>Boss 预告投放</h2><form id="bossForm"><label>选择 Boss<select id="bossSelect"></select></label><label>预告文案<textarea id="bossStory" rows="2" maxlength="210" required></textarea></label><label>到达时间（本设备时间）<input type="datetime-local" id="bossArrival" required></label><label>应急徽章任务 <small>到期还没进化时出现。每只 Boss 一次，留空停用。</small><textarea id="bossRescue" rows="2" maxlength="140" placeholder="例：独立整理书桌，再把明天要用的物品装进书包"></textarea></label><p id="bossRescueStatus" class="sub" role="status"></p><label>更换预告图（JPG / PNG / WebP，最大 500 KB）<input type="file" id="bossFile" accept="image/jpeg,image/png,image/webp"></label><div class="buttons"><button type="submit">保存预告</button><button type="button" id="bossPreview">预览预告</button><button type="button" id="clearPoster">恢复默认剪影</button></div></form><p class="offline">上传只用于剪影预告，不替换实战角色图。第二、三只会在上一只通关后登场。</p></section>
+</div>
+<section class="panel sheet"><h2>存档和记录</h2><p class="sub">同一浏览器同步两端。换设备或更新到新网址前，先导出同一个 JSON 存档。</p><div class="buttons"><button id="importSave">导入存档</button><input type="file" id="importInput" accept=".json,application/json" hidden><button id="exportSave">导出 game-data.json</button><button id="bindSave" hidden>打开并绑定现有 JSON</button><button id="writeSave" hidden>写回已绑定文件</button><button id="resetSave" class="danger">重置全部进度</button><a class="button" href="#demo">进入演示档</a></div><p class="status" id="parentStatus" role="status"></p><div id="history" class="history"></div></section></section>
+<p id="demoNotice" class="note" hidden>演示档 · 记录不会写入真实存档。<button class="mini" id="demoAdvance">快进到下次进化</button> <a href="#parent" class="button mini" id="demoExit">退出演示</a></p>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><h2 id="modalTitle"></h2><div id="modalBody"></div><div id="modalButtons" class="buttons"></div></dialog>
+<script id="artdata" type="application/json">["assets/form-1.svg", "assets/form-2.svg", "assets/form-3.svg", "assets/form-4.svg", "assets/ember-boss.webp"]</script>
+<script>
+"use strict";
+const ART=JSON.parse(document.querySelector("#artdata").textContent), $=id=>document.getElementById(id);
+const KEY="digi-family-save-v1", STEP=30, FMT="digimon-family-save";
+const names=["火种龙","岩脊龙","雷核机龙","天穹守护龙"], scenes=["蓝色数码空间","熔岩峡谷","雷暴机库","金色高空"];
+const oldMarks=new Set(["armor","arm","wing"]);
+const traces=["M88 179l42-32 9-61 59-31 46 35 40 8 42 43-22 38-53 8-30 29-40-20-45-2z","M58 183l77-38 3-67 70-32 17-34 54 68 59 9 22 35-26 44-58 10-1 42-49-12-37-42-49 22-36 10z","M41 55l82 33 50 61 31-65 45-43 29 37 55 15 24 35-29 35 55 31-8 21-90-28-27 36-45-22-41 19-28-55-52-9z","M53 157l21-73 69-35 55 36 34-48 36 46 65-24 60 69-29 63-56-27-33 54-50 2-19-52-49 37-81 1z"];
+const baseBoss=[
+ {id:"ember",name:"橙影龙",story:"橙影龙正在逼近东门。它一跺脚，城墙上的灯就暗一盏。火种龙还挡不住它：攒下第一枚徽章，进化成岩脊龙，再去东门迎战。",level:1,hp:75,offset:18},
+ {id:"hangar",name:"机库守卫",story:"旧机库的守卫会把街灯的电力吸入装甲。进化成雷核机龙，才有力量抵住它的夹臂、击破护盾。",level:2,hp:96,offset:36},
+ {id:"sky",name:"天幕鳐",story:"天幕鳐一展开双翼，整座城就像提前入夜。进化成天穹守护龙，打破暗幕，让天光重新照进城里。",level:3,hp:120,offset:54}
+];
+const artSVG=(body,back="")=>"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">'+back+body+'</svg>');
+const silhouettes={
+ ember:'M56 147l24 8 32-17 16-35 31-8-4-28 13-28 27-9 13-17 15 18 28 11 22 28 3 13 20 9-5 19-31 13-22 4-9 20-26 3 18 43-33 4-14-23-23 4-14 21-38-4 13-20 8-41-20 18-39-6z',
+ hangar:'M38 177l11-32 23-20 10-58 38-14 11-24 39 0 16 27 39 4 24 29-2 16 35 16 11 35-17 27-30-1-16-17-11 18-14-15-1-25-17-2-10 26 11 34-42 1-12-30-32 2-11 27H56l12-29z',
+ sky:'M16 75q53 21 100 15l23-19-3-23 19 15 13 1 16-16-4 23 23 19q48 6 101-15l-26 42-31 25-43 9-19 22-10 27 15 17-22-7-15-26-6-14-32-20-44-9-28-25z'
+};
+const shadow=b=>artSVG('<path d="'+silhouettes[b.id]+'" fill="#07101f" stroke="#b56a96" stroke-width="2"/><path d="'+(b.id==="ember"?'M244 99l12-3':b.id==="hangar"?'M137 72l27 1':'M143 112l11 4m17 0l10-4')+'" stroke="#fba2a1" stroke-width="4" stroke-linecap="round"/>');
+const svgArt=id=>{
+ const armor=id==="hangar"?
+ '<path d="M83 74l36-16 12-25 36-1 15 28 36 9 20 25-16 31-51 28-65-7-27-20z" fill="#809da4" stroke="#17283d" stroke-width="5"/><path d="M113 75l29-11 30 5 17 22-21 25-45-6-15-16z" fill="#293352"/><path d="M123 86l44 1" stroke="#ed96ff" stroke-width="10" stroke-linecap="round"/><path d="M81 126l-20 13-12 28 16 11 22-13m111-35l25-14 43 10 14 28-17 12-17-18-11 24-15-10" fill="#799095" stroke="#21334a" stroke-width="7"/><path d="M114 130l39 7 31-13m37 18l26 0" stroke="#9bedec" stroke-width="3" fill="none"/>':
+ '<path d="M30 85q63 21 99 12l21-24 23-1 25 25q36 9 93-13l-27 36-34 22-39 9-18 23-16-1-17-22-43-8-35-22z" fill="#8e7eae" stroke="#282c52" stroke-width="5"/><path d="M64 111l56 14 24-22m37 1l21 23 55-14" fill="none" stroke="#f5c49d" stroke-width="5"/><path d="M143 106l19-14 17 14-7 27-17-1z" fill="#d9a5ef" stroke="#493671" stroke-width="4"/><path d="M169 160q-1 28 22 52" stroke="#f2ba9c" fill="none" stroke-width="3" stroke-linecap="round"/>';
+ return artSVG('<path d="'+silhouettes[id]+'" fill="#4b5f7e" stroke="#343553" stroke-width="4"/>'+armor,'<rect width="320" height="220" rx="14" fill="#29354e"/><circle cx="161" cy="110" r="86" fill="#5f5f85"/>');
+};
+const bossArt=b=>b.id==="ember"?ART[4]:svgArt(b.id);
+let demo=false,trial=null, duel=null, handle=null, pendingPreview=null, volatile=false, praiseTimer=null, introPage=0;
+const pad=n=>String(n).padStart(2,"0");
+const asDay=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const date=()=>asDay(new Date());
+const nowTime=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes());};
+const stamp=()=>new Date().toISOString();
+const later=(n,start=date())=>{const d=new Date(start+"T12:00:00");d.setDate(d.getDate()+n);return asDay(d)+"T19:00";};
+const defaults=()=>({format:FMT,schemaVersion:1,play:{startDate:date(),introducedAt:""},tasks:["完成作业","上床睡觉"],cutoff:"21:30",records:{},evolutions:[],battles:[],ruins:{},extensions:{},bosses:Object.fromEntries(baseBoss.map(b=>[b.id,{arrival:later(b.offset),arrivalManual:false,story:b.story,poster:"",rescueTask:""}]))});
+const string=(x,max)=>typeof x==="string"?x.trim().slice(0,max):"";
+const timeRE=/^(?:[01]\d|2[0-3]):[0-5]\d$/;
+const dateRE=/^\d{4}-\d\d-\d\d$/;
+const dtRE=/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d$/;
+const artRE=/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+function normalize(raw){
+ if(!raw||raw.format!==FMT||raw.schemaVersion!==1)throw Error("不是受支持的家庭存档。");
+ const s=defaults();
+ const earliest=Object.keys(raw.records||{}).filter(k=>dateRE.test(k)&&k<=date()&&Number.isFinite(new Date(k+"T12:00:00").getTime())).sort()[0];
+ const savedStart=raw.play?.startDate;
+ if(dateRE.test(savedStart)&&Number.isFinite(new Date(savedStart+"T12:00:00").getTime()))s.play.startDate=savedStart;
+ else if(earliest)s.play.startDate=earliest;
+ s.play.introducedAt=string(raw.play?.introducedAt,35);
+ s.tasks=s.tasks.map((v,i)=>string(raw.tasks?.[i],40)||v);
+ if(timeRE.test(raw.cutoff))s.cutoff=raw.cutoff;
+ for(const [day,x] of Object.entries(raw.records||{}))if(dateRE.test(day)&&x&&typeof x==="object"){
+  s.records[day]={names:s.tasks.map((v,i)=>string(x.names?.[i],40)||v),done:[x.done?.[0]===true,x.done?.[1]===true],bedtime:timeRE.test(x.bedtime)?x.bedtime:"",cutoff:timeRE.test(x.cutoff)?x.cutoff:s.cutoff};
+ }
+ s.evolutions=(Array.isArray(raw.evolutions)?raw.evolutions:[]).filter(x=>x&&(x.badge==="evolution"||oldMarks.has(x.mark))).slice(0,3).map(x=>({badge:"evolution",date:string(x.date,35)}));
+ s.battles=(Array.isArray(raw.battles)?raw.battles:[]).filter(x=>x&&baseBoss.some(b=>b.id===x.id)).slice(0,3).map(x=>({id:x.id,date:string(x.date,35)}));
+ for(const b of baseBoss){
+  const y=raw.bosses?.[b.id],x=s.bosses[b.id];
+  x.arrival=later(b.offset,s.play.startDate);
+  if(dtRE.test(y?.arrival)&&Number.isFinite(new Date(y.arrival).getTime())){
+   x.arrival=y.arrival;x.arrivalManual=typeof y.arrivalManual==="boolean"?y.arrivalManual:y.arrival!==later(b.offset,s.play.startDate);
+  }
+  x.story=string(y?.story,210)||x.story;x.rescueTask=string(y?.rescueTask,140);
+  const e=raw.extensions?.[b.id];
+  if(e&&dtRE.test(e.previousArrival)&&dtRE.test(e.nextArrival)&&Number.isFinite(new Date(e.nextArrival).getTime())){
+   s.extensions[b.id]={date:string(e.date,35),previousArrival:e.previousArrival,nextArrival:e.nextArrival,task:string(e.task,140),previousDamage:string(e.previousDamage,35)};
+  }
+  if(typeof y?.poster==="string"&&y.poster.length<690000&&artRE.test(y.poster))x.poster=y.poster;
+  if(typeof raw.ruins?.[b.id]==="string")s.ruins[b.id]=string(raw.ruins[b.id],35);
+ }
+ return s;
+}
+function load(){
+ try{const raw=localStorage.getItem(KEY);if(raw)return normalize(JSON.parse(raw));}
+ catch{volatile=true;}
+ return defaults();
+}
+let real=load();
+const state=()=>demo?trial:real;
+const canPlay=()=>demo||!!real.play.introducedAt&&date()>=real.play.startDate;
+const stage=()=>state().evolutions.length;
+const total=()=>Object.entries(state().records).reduce((n,[k,r])=>n+(k<=date()?Number(r.done[0])+Number(r.done[1]):0),0);
+const bank=()=>Math.max(0,total()-STEP*stage());
+const available=()=>stage()<3&&bank()>=STEP;
+function save(){if(!demo)try{localStorage.setItem(KEY,JSON.stringify(real));volatile=false;}catch{volatile=true;}}
+save();
+const cleared=b=>state().battles.some(x=>x.id===b.id);
+const activeBoss=()=>baseBoss.find(b=>!cleared(b));
+const arrival=b=>new Date(state().bosses[b.id].arrival).getTime();
+const isHere=b=>demo||Date.now()>=arrival(b);
+const canBattle=b=>canPlay()&&!!b&&isHere(b)&&stage()>=b.level;
+const canRescue=b=>canPlay()&&!!b&&activeBoss()?.id===b.id&&isHere(b)&&stage()<b.level&&!state().extensions[b.id]&&!!state().bosses[b.id].rescueTask;
+function nextRescueArrival(b){
+ const d=new Date(), time=state().bosses[b.id].arrival.slice(11);
+ d.setDate(d.getDate()+1);
+ return asDay(d)+"T"+time;
+}
+const copyRecord=day=>state().records[day]??{names:[...state().tasks],done:[false,false],bedtime:"",cutoff:state().cutoff};
+const localText=iso=>iso.replace("T"," · ");
+const waitTime=b=>{const d=Math.max(0,Math.ceil((arrival(b)-Date.now())/60000));if(d>=1440)return Math.floor(d/1440)+"天 "+Math.floor((d%1440)/60)+"小时";if(d>=60)return Math.floor(d/60)+"小时 "+(d%60)+"分钟";return d+"分钟";};
+function updateThreat(){
+ const b=activeBoss(),s=state();
+ if(b&&isHere(b)&&stage()<b.level&&!s.ruins[b.id]){s.ruins[b.id]=stamp();save();}
+}
+function elem(tag,txt,cls){const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x;}
+function button(txt,fn,cls=""){const b=elem("button",txt,cls);b.type="button";b.addEventListener("click",fn);return b;}
+function modal(title,nodes,buttons){
+ $("modalTitle").textContent=title;$("modalBody").replaceChildren(...nodes);$("modalButtons").replaceChildren(...buttons);
+ if(!$("modal").open)$("modal").showModal();
+}
+const closeModal=()=>$("modal").close();
+const tell=(msg,id="kidStatus")=>{$(id).textContent=msg;};
+function award(i,bed=""){
+ if(!canPlay())return;
+ const k=date(),r=copyRecord(k);
+ if(r.done[i])return;
+ if(i===1&&(!timeRE.test(bed)||bed>=r.cutoff)){tell("这项没达到今天的时间目标，不扣已经攒到的能量。");return;}
+ r.done[i]=true;if(i===1)r.bedtime=bed;state().records[k]=r;
+ save(); closeModal();renderChild();
+ tell(available()?"能量已满！你的进化徽章准备好了。":"+1 格！已保存今天的进步。");
+}
+function bedtime(){
+ const cutoff=copyRecord(date()).cutoff;
+ const input=elem("input");input.type="time";input.value=nowTime();input.required=true;input.id="actualBed";
+ const label=elem("label","实际几点上床？");label.append(input);
+ const warning=elem("p","","hint");warning.setAttribute("role","status");
+ modal("记录上床时间",[elem("p","目标：在 "+cutoff+" 之前上床。现在补记也可以。","sub"),label,warning],[
+  button("取消",closeModal),button("确认完成",()=>{if(!timeRE.test(input.value)||input.value>=cutoff){warning.textContent="需要早于 "+cutoff+"，这次不加能量。";return;}award(1,input.value);},"primary")
+ ]);
+}
+const skylineArt='<svg viewBox="0 0 460 69" role="presentation" aria-hidden="true"><path fill="#101322" d="M0 69V46h30V23h26v31h26V33h61V11h27v43h14V24h42V4h38v50h21V35h46v14h36V23h22V45h44v-9h27v33z"/><path d="M141 43h14m104 6h16m32 1h14m91 8h10" stroke="#d88959" stroke-width="4" stroke-linecap="round"/></svg>';
+$("alarm").insertAdjacentHTML("beforeend",skylineArt);
+function renderChild(){
+ updateThreat();const i=stage(),s=state(),r=copyRecord(date()),b=activeBoss(),rescue=canRescue(b),extended=b?s.extensions[b.id]:null;
+ $("kidDate").textContent=date();$("hero").dataset.level=i;$("heroArt").dataset.level=i;$("heroName").textContent=names[i];$("stageLabel").textContent=["成长期","成熟期","完全体","究极体"][i];$("scene").textContent=scenes[i];
+ if($("heroImg").getAttribute("src")!==ART[i])$("heroImg").src=ART[i];$("heroImg").alt=names[i];
+ $("trace").setAttribute("d",traces[i]);
+ $("energy").textContent=i===3?"完成":Math.min(STEP,bank());$("energyDenom").hidden=i===3;$("life").textContent="累计 "+total()+" 格 · "+i+" 枚徽章";
+ $("track").replaceChildren(...Array.from({length:30},(_,j)=>elem("span","",i===3||j<bank()?"on":"")));
+ $("evolveOpen").hidden=!available();
+ $("taskRows").replaceChildren(...r.names.map((task,k)=>{
+  const box=elem("div","","row"),left=elem("div"),go=button(r.done[k]?"✓ 已完成":"+1 格",()=>k===0?award(0):bedtime(),r.done[k]?"mini":"mini primary");
+  go.disabled=r.done[k];go.setAttribute("aria-label",task+(r.done[k]?" 已完成":" 打卡"));
+  left.append(elem("strong",task));if(k===1)left.append(elem("small",r.bedtime?"已记录 "+r.bedtime:"早于 "+r.cutoff));
+  box.append(left,go);return box;
+ }));
+ $("alarmTitle").textContent=b?b.name:"城市守护完成";
+ $("alarm").dataset.city=b&&s.ruins[b.id]?"ruins":!b||s.battles.length?"restored":"safe";
+ $("cityLabel").textContent=b&&s.ruins[b.id]?"城市已成废墟":!b?"城市已重建":s.battles.length?"已重建 · 再次警戒":extended&&!isHere(b)?"应急护盾已启动":"城市警戒";
+ $("alarmTxt").textContent=!b?"三位守卫都已击败。每天做的小事，依然可以继续记录。":
+ !isHere(b)?"预计 "+localText(s.bosses[b.id].arrival)+" 到来 · 还有 "+waitTime(b):
+ s.ruins[b.id]?(rescue?"城门受损，居民已到安全区。完成下方的应急任务，可以让护盾再撑一天。":"城门倒下，街灯熄灭了。居民已到安全区。进化后打赢挑战，就能帮大家重建灯塔城。"):
+ "Boss 已抵达。需要进化成 "+names[b.level]+" 才能出战。";
+ $("openBattle").hidden=!b;$("openBattle").disabled=!canBattle(b);$("openPreview").hidden=!b;
+ $("rescueBox").hidden=!(rescue||extended);$("rescueOpen").hidden=!rescue;
+ $("rescueTitle").textContent=rescue?"应急徽章 · 等待点亮":"应急徽章 · 已点亮";
+ $("rescueText").textContent=rescue?s.bosses[b.id].rescueTask:extended?"已续期一次 · 现在预计 "+localText(s.bosses[b.id].arrival)+" 到来。":"";
+
+ if(volatile&&!demo)tell("浏览器无法持久保存；请让家长尽快导出 JSON。");
+}
+function openRescue(){
+ const b=activeBoss();if(!canRescue(b))return;
+ const task=state().bosses[b.id].rescueTask;
+ modal("点亮应急徽章",[
+  elem("p",task,"praise"),
+  elem("p","完成这项挑战后再确认。护盾会暂时挡住 Boss，新的到达时间是 "+localText(nextRescueArrival(b))+"。不会增加日常能量。","sub")
+ ],[button("我先去完成",closeModal),button("我完成了，点亮徽章",()=>{
+   if(!canRescue(b)||state().bosses[b.id].rescueTask!==task){closeModal();renderChild();return;}
+   const s=state(),cfg=s.bosses[b.id],next=nextRescueArrival(b);
+   s.extensions[b.id]={date:stamp(),previousArrival:cfg.arrival,nextArrival:next,task,previousDamage:s.ruins[b.id]||""};
+   cfg.arrival=next;delete s.ruins[b.id];save();closeModal();renderChild();
+   const panel=$("rescueBox");panel.classList.remove("flash");void panel.offsetWidth;panel.classList.add("flash");
+   tell("应急徽章点亮！Boss 改为 "+localText(next)+" 到来。");
+ },"primary")]);
+}
+function evolve(){
+ if(!canPlay()||!available())return;
+ state().evolutions.push({badge:"evolution",date:stamp()});
+ save();renderChild();
+ const hero=$("hero");hero.classList.remove("evolving");void hero.offsetWidth;hero.classList.add("evolving");
+ setTimeout(()=>hero.classList.remove("evolving"),1400);tell("进化成功："+names[stage()]+"！已获得一枚进化徽章。");
+}
+function preview(b){
+ if(!b)return;
+ const cfg=state().bosses[b.id],card=elem("div","","poster"),img=elem("img");img.alt="Boss 剪影";
+ img.src=cfg.poster||shadow(b);
+ img.className=cfg.poster?"veiled":"originalSilhouette";
+ const copy=elem("div","","postertext");copy.append(elem("b",b.name),elem("p",cfg.story),elem("p",demo?"演示：已经到达":"预计到达："+localText(cfg.arrival),"hint"));
+ card.append(img,copy);
+ modal("下一位 Boss · 城市警报",[card,elem("p","进化成 "+names[b.level]+" 后才能击败它。","sub")],[button("知道了",closeModal,"primary")]);
+}
+function openFight(){
+ const b=activeBoss();if(!canBattle(b))return;
+ duel={boss:b,hero:100,enemy:b.hp,hit:0};location.hash="#battle";renderBattle();
+}
+function renderBattle(){
+ if(!duel)return;const b=duel.boss,lev=stage();
+ $("battleTitle").textContent="迎战 "+b.name;$("battleHint").textContent=state().ruins[b.id]?"城市暂时成了废墟，获胜后即可重建。":"按攻击推进一回合，击败 Boss 守护城市。";
+ $("allyName").textContent=names[lev];$("enemyName").textContent=b.name;
+ $("allyImg").src=ART[lev];$("allyImg").alt=names[lev];$("enemyImg").src=bossArt(b);$("enemyImg").alt=b.name;
+ $("allyHPBar").value=duel.hero;$("enemyHPBar").max=b.hp;$("enemyHPBar").value=duel.enemy;
+ $("allyHP").textContent=duel.hero+" / 100";$("enemyHP").textContent=duel.enemy+" / "+b.hp;$("strike").disabled=duel.enemy<=0||duel.hero<=0;$("strike").textContent=duel.hit===0?"攻击":"再攻击一次";
+}
+function nextAfterPraise(){
+ clearTimeout(praiseTimer);const b=pendingPreview;pendingPreview=null;closeModal();if(b)preview(b);
+}
+function win(b){
+ if(cleared(b))return;
+ state().battles.push({id:b.id,date:stamp()});save();
+ const next=activeBoss(),rebuilt=!!state().ruins[b.id];pendingPreview=next||null;
+ $("battleStatus").textContent="挑战成功！";
+ modal(next?"守护成功！":"最终挑战完成！",[
+  elem("p","做得好，你击败了 "+b.name+"！","praise"),
+  elem("p","你靠每天攒下的能量完成了进化，才走到这一关。"+(rebuilt?"城市开始重建了。":next?"城市安全了。":"三关都通过，城市被你守住了。"))
+ ],[button(next?"继续":"返回基地",()=>{nextAfterPraise();if(!next)location.hash="#";},"primary")]);
+ if(next)praiseTimer=setTimeout(()=>{if(pendingPreview&&$("modal").open)nextAfterPraise();},3400);
+}
+function attack(){
+ if(!canPlay()||!duel||duel.enemy<=0||duel.hero<=0)return;const b=duel.boss;
+ duel.hit++;const damage=20+stage()*8+(duel.hit%2===0?5:0);duel.enemy=Math.max(0,duel.enemy-damage);
+ if(duel.enemy>0)duel.hero=Math.max(0,duel.hero-(8+b.level*3));renderBattle();
+ for(const [id,cls] of [["allyFigure","ally"],["enemyFigure","enemy"]]){const el=$(id);el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+ $("battleStatus").textContent="击中！Boss 扣 "+damage+" 点血。"+(duel.enemy>0?" 对手反击。":"");
+ if(duel.enemy===0)win(b);
+}
+function recordFields(){
+ const k=$("recordDate").value||date(),r=copyRecord(k);$("recordCutoff").value=r.cutoff;for(let i=0;i<2;i++){$("recordName"+i).value=r.names[i];$("done"+i).checked=k<=date()&&r.done[i];$("done"+i).disabled=k>date();}
+}
+function bossFields(){
+ const cfg=real.bosses[$("bossSelect").value];if(!cfg)return;
+ $("bossStory").value=cfg.story;$("bossArrival").value=cfg.arrival;$("bossFile").value="";
+ $("bossRescue").value=cfg.rescueTask;const used=real.extensions[$("bossSelect").value];
+ $("bossRescueStatus").textContent=used?"本 Boss 的徽章已用，续期记录会保留。":"";
+
+}
+function history(){
+ const root=$("history"), days=Object.keys(real.records).sort().reverse();
+ root.replaceChildren(...baseBoss.filter(b=>real.extensions[b.id]).map(b=>{const e=real.extensions[b.id];return elem("p","✦ "+b.name+" · 应急徽章： "+e.task+" · 顺延至 "+localText(e.nextArrival));}),...(days.length?days.map(k=>{const r=real.records[k];return elem("p",k+" · "+r.names.map((n,i)=>(r.done[i]?"✓ ":"○ ")+n).join("　"));}):[elem("p","还没有每日打卡记录。","sub")]));
+}
+function parentView(){
+ $("startDate").value=real.play.startDate;
+ $("introFlag").textContent=real.play.introducedAt?"开场已读":"下次进入播放开场";
+ for(let i=0;i<2;i++)$("name"+i).value=real.tasks[i];$("cutoff").value=real.cutoff;
+ if(!$("recordDate").value)$("recordDate").value=date();recordFields();
+ bossFields();history();$("bindSave").hidden=!window.showOpenFilePicker;$("writeSave").hidden=!handle;
+}
+function seed(){
+ if(!trial){trial=defaults();for(const b of baseBoss)trial.bosses[b.id].arrival="2000-01-01T00:00";}
+ const target=Math.min(3,trial.evolutions.length+1)*STEP;let current=Object.values(trial.records).reduce((n,r)=>n+Number(r.done[0])+Number(r.done[1]),0);
+ for(let n=1;current<target;n++){
+  const d=new Date();d.setDate(d.getDate()-n);const k=asDay(d);
+  if(!trial.records[k]){trial.records[k]={names:[...trial.tasks],done:[false,false],bedtime:"",cutoff:trial.cutoff};
+   for(let j=0;j<2&&current<target;j++,current++)trial.records[k].done[j]=true;}
+ }
+}
+function renderIntro(focus=false){
+ const scenesIntro=[
+  {chapter:"01 / 03 · 灯塔熄灭",title:"今晚，灯塔城全黑了",story:"数码灯塔闪了三下，街灯一盏接一盏熄灭。你在旧维修站找到一张地图，东门外，有一团看不清的影子正在靠近。"},
+  {chapter:"02 / 03 · 遇见搭档",title:"工具箱里有个声音",story:"「你好，我是火种龙！」它拍拍灰，指着地图说：「我们可以一起把灯点回来。你每天做好的小事，就是让我进化的能量。」"},
+  {chapter:"03 / 03 · 守城任务",title:"守护灯塔城，从今天的一小步开始",story:"每天两项任务，各能充 1 格。攒满 30 格领取徽章，让火种龙进化。变得更强，我们就能挡住东门的 Boss。漏一天也没关系，已经攒好的能量都在。"}
+ ];
+ const x=scenesIntro[introPage], art=$("introVisual"), chips=$("introPoints");
+ $("introFrame").dataset.page=String(introPage);$("introChapter").textContent=x.chapter;$("introTitle").textContent=x.title;$("introStory").textContent=x.story;
+ $("introLights").replaceChildren(...[0,1,2].map(i=>elem("span","",i<=introPage?"on":"")));
+ chips.replaceChildren();art.replaceChildren();
+ if(introPage===0)art.insertAdjacentHTML("beforeend",skylineArt);
+ if(introPage===1){const img=elem("img");img.src=ART[0];img.alt="";art.append(img);}
+ if(introPage===2){art.append(elem("span","✦","spark"));const r=copyRecord(real.play.startDate>date()?real.play.startDate:date());chips.append(elem("span",r.names[0]+" +1","mark"),elem("span",r.cutoff+" 前 · "+r.names[1]+" +1","mark"),elem("span","30 格 → 进化徽章","mark"));}
+ $("introBack").hidden=introPage===0;$("introNext").textContent=introPage<2?"继续故事":"接下任务，进入游戏";
+ if(focus)$("introTitle").focus({preventScroll:true});
+}
+function route(){
+ const h=location.hash, wasDemo=demo;
+ if(h==="#demo"){demo=true;if(!trial)seed();}
+ else if(h!=="#battle"&&h!=="#demo-home")demo=false;
+ if(wasDemo&&!demo)trial=null;
+ const par=h==="#parent", intro=!par&&!demo&&!real.play.introducedAt, waiting=!par&&!intro&&!canPlay();
+ const fight=!par&&!intro&&!waiting&&h==="#battle"&&!!duel;
+ $("intro").hidden=!intro;$("waiting").hidden=!waiting;
+ $("kid").hidden=par||fight||intro||waiting;$("parent").hidden=!par;$("battle").hidden=!fight;
+ $("demoNotice").hidden=!demo;$("demoAdvance").hidden=!demo||fight||stage()>=3;
+ $("backBattle").href=demo?"#demo-home":"#";
+ if(par)parentView();
+ else if(intro)renderIntro();
+ else if(waiting)$("waitStart").textContent="你已接下守城任务。"+real.play.startDate+" 开始充能。";
+ else if(fight)renderBattle();else renderChild();
+}
+function getText(file){if(file.size>3500000)throw Error("存档超过 3.5 MB。");return file.text();}
+async function importData(file,linked=null){
+ const s=normalize(JSON.parse(await getText(file)));
+ modal("读取这份存档？",[elem("p","它会替换浏览器里的当前记录。当前记录可先导出备份。")],[
+ button("取消",closeModal),button("导出当前记录",download),
+ button("读取存档",()=>{real=s;handle=linked;save();closeModal();parentView();tell("已读取 "+Object.keys(real.records).length+" 天记录。","parentStatus");},"primary")]);
+}
+function download(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(real,null,2)+"\n"],{type:"application/json"})),a=elem("a");
+ a.href=url;a.download="game-data.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ tell("已导出存档。请把它保存在私有位置。","parentStatus");
+}
+const readArt=file=>new Promise((resolve,reject)=>{if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>500000){reject(Error("请选择 500 KB 内的 JPG、PNG 或 WebP。"));return;}const r=new FileReader();r.onload=()=>artRE.test(r.result)?resolve(r.result):reject(Error("预告图无法读取。"));r.onerror=()=>reject(Error("预告图无法读取。"));r.readAsDataURL(file);});
+$("rescueOpen").onclick=openRescue;$("evolveOpen").onclick=evolve;$("openPreview").onclick=()=>preview(activeBoss());$("openBattle").onclick=openFight;$("strike").onclick=attack;
+$("modal").addEventListener("cancel",e=>{if(pendingPreview){e.preventDefault();nextAfterPraise();}});
+$("introBack").onclick=()=>{if(introPage>0){introPage--;renderIntro(true);}};
+$("introNext").onclick=()=>{
+ if(introPage<2){introPage++;renderIntro(true);return;}
+ real.play.introducedAt=stamp();save();route();window.scrollTo(0,0);
+};
+$("replayIntro").onclick=()=>{real.play.introducedAt="";introPage=0;save();parentView();tell("已设为下次播放。既有进度保留。","startStatus");};
+$("startForm").onsubmit=e=>{
+ e.preventDefault();const next=$("startDate").value;
+ if(!dateRE.test(next)||!Number.isFinite(new Date(next+"T12:00:00").getTime()))return;
+ const changed=real.play.startDate!==next;real.play.startDate=next;let moved=0;
+ if(changed&&$("moveSchedule").checked)for(const b of baseBoss){
+  const cfg=real.bosses[b.id];
+  if(cfg.arrivalManual||real.battles.some(x=>x.id===b.id)||real.ruins[b.id]||real.extensions[b.id]||Date.now()>=new Date(cfg.arrival).getTime())continue;
+  cfg.arrival=later(b.offset,next);moved++;
+ }
+ save();parentView();tell("开始日期已保存。"+(moved?"已更新 "+moved+" 个默认预告。":"现有预告时间未改动。"),"startStatus");
+};
+$("defaultsForm").onsubmit=e=>{e.preventDefault();const a=$("name0").value.trim(),b=$("name1").value.trim(),t=$("cutoff").value;if(a&&b&&timeRE.test(t)){real.tasks=[a,b];real.cutoff=t;save();recordFields();tell("默认任务已保存。","parentStatus");}};
+$("recordDate").onchange=recordFields;
+$("recordForm").onsubmit=e=>{e.preventDefault();const k=$("recordDate").value;if(!dateRE.test(k))return;const r=copyRecord(k), a=$("recordName0").value.trim(),b=$("recordName1").value.trim();const t=$("recordCutoff").value;if(!a||!b||!timeRE.test(t))return;r.names=[a,b];r.cutoff=t;r.done=k<=date()?[$("done0").checked,$("done1").checked]:[false,false];if(!r.done[1])r.bedtime="";real.records[k]=r;save();history();tell("已保存 "+k+"。","parentStatus");};
+for(const b of baseBoss){const o=elem("option",b.name);o.value=b.id;$("bossSelect").append(o);}
+$("bossSelect").onchange=bossFields;
+$("bossForm").onsubmit=async e=>{e.preventDefault();const k=$("bossSelect").value,at=$("bossArrival").value,story=$("bossStory").value.trim(),rescueTask=$("bossRescue").value.trim(),file=$("bossFile").files[0];if(!dtRE.test(at)||!story)return;
+ try{const poster=file?await readArt(file):real.bosses[k].poster;real.bosses[k]={arrival:at,arrivalManual:real.bosses[k].arrivalManual||real.bosses[k].arrival!==at,story,poster,rescueTask};save();tell("预告已保存。"+(rescueTask?"应急任务也已保存。":""),"parentStatus");}catch(err){tell(err.message,"parentStatus");}
+};
+$("clearPoster").onclick=()=>{real.bosses[$("bossSelect").value].poster="";save();bossFields();tell("已恢复默认剪影。","parentStatus");};
+$("bossPreview").onclick=()=>preview(baseBoss.find(x=>x.id===$("bossSelect").value));
+$("exportSave").onclick=download;$("importSave").onclick=()=>$("importInput").click();
+$("importInput").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{await importData(file);}catch(err){tell(err.message,"parentStatus");}finally{e.target.value="";}};
+$("bindSave").onclick=async()=>{try{const [h]=await window.showOpenFilePicker({multiple:false,types:[{description:"JSON 存档",accept:{"application/json":[".json"]}}]});await importData(await h.getFile(),h);}catch(err){if(err.name!=="AbortError")tell("无法绑定文件，可用导入 / 导出。"+err.message,"parentStatus");}};
+$("writeSave").onclick=async()=>{if(!handle)return;try{const f=await handle.createWritable();await f.write(JSON.stringify(real,null,2)+"\n");await f.close();tell("已写回绑定的存档文件。","parentStatus");}catch(err){if(err.name!=="AbortError")tell("没能写回文件，请改用导出。","parentStatus");}};
+$("resetSave").onclick=()=>modal("重置全部进度？",[elem("p","这会清空当前浏览器里的任务记录、徽章、通关和预告设置。不会覆写你已导出的文件。")],[button("取消",closeModal),button("先备份",download),button("确认清空",()=>{real=defaults();handle=null;introPage=0;save();closeModal();parentView();tell("浏览器中的进度已重置。","parentStatus");},"danger")]);
+$("demoAdvance").onclick=()=>{if(!demo)return;seed();renderChild();tell("已模拟准备好下一枚徽章。");};
+window.addEventListener("hashchange",route);window.addEventListener("storage",e=>{if(e.key===KEY&&!demo){real=load();if(location.hash!=="#battle")route();}});
+function refreshTime(){if(!$("waiting").hidden&&canPlay())route();else if(!$("kid").hidden)renderChild();}
+setInterval(refreshTime,30000);window.addEventListener("focus",refreshTime);
+route();
+</script></body></html>
