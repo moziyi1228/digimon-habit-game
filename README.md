@@ -15,7 +15,17 @@ H5 家庭习惯小游戏。
 
 ## 远程同步
 
-把这份项目和 `game-data.json` 放在同一台常开服务器，运行一个 Node.js 存档服务实例。通过 HTTPS 反向代理把游戏页面和 `/api/save` 转发到同一个进程，保留原始 `Host` 请求头。设置 `GAME_ORIGIN` 为家庭访问的完整 HTTPS 源，并通过运行环境设置 `GAME_PASSWORD`。浏览器会提示输入用户名 `family` 和家庭访问密码。服务默认监听 `127.0.0.1:4173`，可通过 `HOST`、`PORT` 调整绑定。
+把这份项目和 `game-data.json` 放在同一台常开服务器，运行一个 Node.js 存档服务实例。通过反向代理把游戏页面和 `/api/save` 转发到同一个进程，保留原始 `Host` 请求头。设置 `GAME_ORIGIN` 为浏览器访问的完整源（协议、主机及非默认端口），并通过运行环境设置 `GAME_PASSWORD`。浏览器会提示输入用户名 `family` 和家庭访问密码。服务默认监听 `127.0.0.1:4173`，可通过 `HOST`、`PORT` 调整绑定。
+
+域名 HTTPS 部署使用 `GAME_ORIGIN=https://game.example.com`。如果要用公网 IP 的 HTTP 80 端口，设置 `GAME_ORIGIN=http://203.0.113.10`，把示例地址替换为实际公网 IP，然后在 Caddy 配置：
+
+```caddyfile
+http://203.0.113.10 {
+    reverse_proxy 127.0.0.1:4173
+}
+```
+
+HTTP 模式仍需家庭密码。HTTP 不加密密码和进度数据。
 
 不同设备打开同一个游戏地址即可共享进度，已打开的页面会定期同步。两台设备同时保存时，以版本检查防止覆盖较新的记录。GitHub Pages 只提供静态页面，文件同步需要运行 `server.mjs`。
 

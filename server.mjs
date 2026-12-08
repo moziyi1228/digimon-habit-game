@@ -13,8 +13,9 @@ const port = Number(process.env.PORT || 4173);
 const password = process.env.GAME_PASSWORD || "";
 const publicOrigin = process.env.GAME_ORIGIN ? new URL(process.env.GAME_ORIGIN) : null;
 const loopback = new Set(["127.0.0.1", "localhost", "::1"]);
-if ((!loopback.has(host) || publicOrigin) && (!password || publicOrigin?.protocol !== "https:")) {
- throw new Error("远程访问需要设置 HTTPS 的 GAME_ORIGIN 和 GAME_PASSWORD。");
+const isConfiguredOrigin = publicOrigin?.protocol === "https:" || publicOrigin?.protocol === "http:";
+if ((!loopback.has(host) || publicOrigin) && (!password || !isConfiguredOrigin)) {
+ throw new Error("远程访问需要设置 HTTP 或 HTTPS 的 GAME_ORIGIN 和 GAME_PASSWORD。");
 }
 const origins = new Set(publicOrigin ? [publicOrigin.origin]
  : ["http://127.0.0.1:"+port, "http://localhost:"+port, "http://[::1]:"+port]);
