@@ -28,11 +28,15 @@ const contentTypes = {
 const staticPages = new Set(["/index.html", "/parent.html", "/battle.css", "/battle-motion.js", "/habit-tasks.js"]);
 const assetPath = /^\/assets\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:webp|gif|svg|mp4)$/i;
 const fileMode = 0o600;
+const initialSave = await readFile(join(project,"game-data.initial.json"));
+if(!validSave(JSON.parse(initialSave)))throw new Error("Invalid initial save file");
+const initialRevision=revision(initialSave);
 
 try {
- await writeFile(savePath, "null\n", { flag:"wx", mode:fileMode });
+ await writeFile(savePath,initialSave,{flag:"wx",mode:fileMode});
 } catch(error) {
  if(error.code!=="EEXIST")throw error;
+ if((await readFile(savePath,"utf8")).trim()==="null")await replaceSave(initialSave);
 }
 
 function record(value) {
@@ -113,6 +117,7 @@ function authorized(req) {
 async function saveApi(req,res) {
  if(req.method==="GET"){
   const {bytes,tag}=await readSave();
+  if(tag===initialRevision)res.setHeader("X-Initial-Save","1");
   if(req.headers["if-none-match"]===tag){
    res.writeHead(304,{"ETag":tag,"Cache-Control":"no-store"}).end();
   }else json(res,200,bytes,tag);

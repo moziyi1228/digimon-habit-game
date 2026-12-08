@@ -1,0 +1,30 @@
+{
+  "format": "digimon-family-save",
+  "schemaVersion": 1,
+  "play": {
+    "startDate": "2026-12-07",
+    "introducedAt": ""
+  },
+  "tasks": ["完成作业", "关灯睡觉"],
+  "cutoff": "21:30",
+  "taskSettings": [
+    { "name": "完成作业", "points": 1, "cutoff": "" },
+    { "name": "关灯睡觉", "points": 1, "cutoff": "21:30" }
+  ],
+  "records": {
+    "2026-12-07": {
+      "names": ["完成作业", "关灯睡觉"],
+      "done": [true, true],
+      "bedtime": "",
+      "cutoff": "21:30",
+      "entries": [
+        { "name": "完成作业", "points": 1, "cutoff": "", "done": true, "earned": 1, "time": "", "archived": false },
+        { "name": "关灯睡觉", "points": 1, "cutoff": "21:30", "done": true, "earned": 1, "time": "", "archived": false }
+      ]
+    }
+  },
+  "evolutions": [],
+  "battles": [],
+  "ruins": {},
+  "extensions": {}
+}

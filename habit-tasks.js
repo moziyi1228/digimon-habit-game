@@ -46,6 +46,35 @@ const HabitTasks=(()=>{
    time:done?previous.time:"",archived:false};
  }
 
+ function backfill(entries,name,points,cutoff=""){
+  const taskName=nameOf(name);
+  if(!taskName||!isPoints(points))return {error:"invalid"};
+  const matches=entries.filter(task=>task.name===taskName);
+  if(matches.length>1)return {error:"ambiguous"};
+  const [previous]=matches;
+  if(previous?.done)return {error:"completed"};
+  const completed=applyEdit(previous||blank(),{name:taskName,points,cutoff:previous?.cutoff||timeOf(cutoff)},true);
+  return {entries:previous?entries.map(task=>task===previous?completed:task):[...entries,completed]};
+ }
+
+ function mergeInitialRecords(legacy,initial){
+  // The older starter task used “上床睡觉” for this same bedtime check.
+  const bedtimeNames=new Set(["上床睡觉","关灯睡觉"]);
+  const records={...legacy};
+  for(const [day,initialTasks] of Object.entries(initial)){
+   let entries=records[day]||[];
+   for(const task of initialTasks){
+    if(!task.done)continue;
+    const aliases=bedtimeNames.has(task.name)?entries.filter(item=>bedtimeNames.has(item.name)):[];
+    if(aliases.length>1)continue;
+    const result=backfill(entries,aliases[0]?.name||task.name,task.earned,task.cutoff);
+    if(result.entries)entries=result.entries;
+   }
+   records[day]=entries;
+  }
+  return records;
+ }
+
  function total(records, through){
   let energy=0;
   for(const [day,entries] of Object.entries(records)){
@@ -68,5 +97,5 @@ const HabitTasks=(()=>{
    taskSettings:state.tasks,records};
  }
 
- return {defaults,blank,forDay,restoreRecord,applyEdit,total,exportState,isPoints};
+ return {defaults,blank,forDay,restoreRecord,applyEdit,backfill,mergeInitialRecords,total,exportState,isPoints};
 })();

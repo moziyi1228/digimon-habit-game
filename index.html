@@ -63,6 +63,16 @@
 
 <section id="parent" hidden>
 <header class="top"><div><p class="tag">仅家长使用</p><h1>家长端</h1></div><a class="button" href="#">打开孩子页面</a></header>
+<section class="panel sheet" aria-labelledby="backfillTitle"><h2 id="backfillTitle">补记往日任务</h2>
+<form id="backfillForm">
+<div class="formrow">
+<label>完成日期<input id="backfillDate" type="date" required></label>
+<label>任务名称<input id="backfillName" maxlength="40" required></label>
+<label>补记能量<input id="backfillPoints" type="number" min="0" max="9007199254740991" step="1" value="1" required></label>
+</div>
+<button class="primary" type="submit">补记完成</button>
+<p class="status" id="backfillStatus" role="status"></p>
+</form></section>
 <section class="panel"><div class="between"><h2>开场与开始日期</h2><span id="introFlag" class="mark"></span></div>
 <form id="startForm"><label>游戏开始日期<input id="startDate" type="date" required></label><div class="checks"><label><input id="moveSchedule" type="checkbox" checked>按新日期移动未触发的默认 Boss 预告</label></div>
 <div class="buttons"><button type="submit" class="primary">保存开始日期</button><button type="button" id="replayIntro">下次重播开场</button></div></form>
@@ -260,9 +270,14 @@ async function syncSave({force=false,boot=false}={}){
   if(tag===revision){if(force)syncNotice();return;}
   applyServerSave(value,tag);
   syncNotice();
-  if(!startingRevision&&value===null){
+  const initial=response.headers.get("X-Initial-Save")==="1";
+  if(!startingRevision&&(value===null||initial)){
    const legacy=legacySave();
-   if(legacy&&await changeProgress(candidate=>Object.assign(candidate,legacy.save),{shared:true}))clearLegacy(legacy.bytes);
+   if(legacy){
+    const save=legacy.save;
+    if(initial)save.records=HabitTasks.mergeInitialRecords(save.records,real.records);
+    if(await changeProgress(candidate=>Object.assign(candidate,save),{shared:true}))clearLegacy(legacy.bytes);
+   }
   }
   if(!duel&&!evolution&&(!demo||boot))route();
  }catch{
@@ -318,7 +333,7 @@ async function award(day,index,expected,time=""){
 }
 function timedTask(day,index,task){
  const input=elem("input");input.type="time";input.value=nowTime();input.required=true;input.id="actualBed";
- const label=elem("label",task.name==="上床睡觉"?"实际几点上床？":"实际几点完成？");label.append(input);
+ const label=elem("label",task.name==="上床睡觉"?"实际几点上床？":task.name==="关灯睡觉"?"实际几点关灯？":"实际几点完成？");label.append(input);
  const warning=elem("p","","hint");warning.setAttribute("role","status");
  modal("记录完成时间",[elem("p","目标："+task.name+" · 早于 "+task.cutoff,"sub"),label,warning],[
   button("取消",closeModal),button("确认完成",()=>{
@@ -586,7 +601,14 @@ function history(){
  const root=$("history"), days=Object.keys(real.records).sort().reverse();
  root.replaceChildren(...baseBoss.filter(b=>real.extensions[b.id]).map(b=>{const e=real.extensions[b.id];return elem("p","✦ "+b.name+" · 应急徽章： "+e.task+" · 顺延至 "+localText(e.nextArrival));}),...(days.length?days.map(k=>{const entries=real.records[k];return elem("p",k+" · "+(entries.map(task=>(task.done?"✓ ":"○ ")+task.name+(task.done?" +"+task.earned+" 格":"")+(task.archived?"（已移除）":"")).join("　")||"无任务"));}):[elem("p","还没有每日打卡记录。","sub")]));
 }
+const lastPastDay=()=>{
+ const now=new Date();
+ now.setDate(now.getDate()-1);
+ return asDay(now);
+};
 function parentView(){
+ $("backfillDate").max=lastPastDay();
+ if(!$("backfillDate").value)$("backfillDate").value=$("backfillDate").max;
  $("startDate").value=real.play.startDate;
  $("introFlag").textContent=real.play.introducedAt?"开场已读":"下次进入播放开场";
  setTaskFields(defaultEditor,real.tasks);
@@ -706,6 +728,28 @@ $("startForm").onsubmit=async e=>{
   }
  });
  if(saved){parentDirty=false;parentView();tell("开始日期已保存。"+(moved?"已更新 "+moved+" 个默认预告。":"现有预告时间未改动。"),"startStatus");}
+};
+$("backfillForm").onsubmit=async e=>{
+ e.preventDefault();
+ const day=$("backfillDate").value,name=$("backfillName").value.trim(),points=$("backfillPoints").valueAsNumber;
+ const dayValue=new Date(day+"T12:00:00");
+ if(!dateRE.test(day)||!Number.isFinite(dayValue.getTime())||asDay(dayValue)!==day||day>=date()){
+  tell("请选择今天以前的实际完成日期。","backfillStatus");return;
+ }
+ const result=HabitTasks.backfill(real.records[day]||[],name,points);
+ if(result.error){
+  const messages={
+   invalid:"请输入任务名称和有效的能量格数。",
+   completed:"当天的同名任务已完成。若要更正，请用「按日期设置与补记」。",
+   ambiguous:"当天有多项同名任务。请在「按日期设置与补记」中选择要更正的条目。"
+  };
+  tell(messages[result.error],"backfillStatus");return;
+ }
+ if(!await changeProgress(s=>{s.records[day]=result.entries;}))return;
+ $("backfillName").value="";$("backfillPoints").value="1";
+ if(!parentDirty&&dayEditor.day===day)recordFields();
+ history();
+ tell("已补记 "+day+" 的「"+name+"」，增加 "+points+" 格能量。","backfillStatus");
 };
 $("addDefaultTask").onclick=()=>{parentDirty=true;appendTaskFields(defaultEditor).focus();};
 $("addDateTask").onclick=()=>{parentDirty=true;appendTaskFields(dayEditor).focus();};
